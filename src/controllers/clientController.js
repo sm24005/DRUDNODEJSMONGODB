@@ -43,7 +43,8 @@ exports.updateClient = async (req, res) => {
 
 exports.deleteClient = async (req, res) => {
     try {
-        const deletedClient = await Client.findByIdAndRemove(req.params.id);
+        const { id } = req.params;
+        const deletedClient = await Client.findByIdAndDelete(id);
         if (!deletedClient) {
             return res.status(404).json({ error: 'Cliente no encontrado' });
         }
